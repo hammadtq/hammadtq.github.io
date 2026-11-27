@@ -3,7 +3,7 @@ title: "Projects"
 layout: single
 permalink: /projects/
 author_profile: true
-description: "Projects by Hammad Tariq: Jevlin, Attach, OpenBotAuth, AgentFiles and Polygramme for AI agents; HamariHawa for air-quality data; Motif for Bitcoin staking; and earlier cryptography and IoT work."
+description: "Projects by Hammad Tariq: Jevlin, Attach, OpenBotAuth, AgentFiles and Polygramme for AI agents; HamariHawa for air-quality data and a hex map of Pakistan from census data; Motif for Bitcoin staking; and earlier cryptography and IoT work."
 ---
 
 My background is in cryptography, AI and finance. These are the projects I've built or lead, newest first. Most are open source.
@@ -24,6 +24,7 @@ My background is in cryptography, AI and finance. These are the projects I've bu
 ## Public-interest data
 
 - **[HamariHawa](https://hamarihawa.org/)**: a live satellite map of crop fires, smoke, traffic NO₂ and air pollution over Pakistan and India, with health guidance for 58 cities in English, Urdu and Hindi. Code: [hammadtq/hamarihawa](https://github.com/hammadtq/hamarihawa).
+- **[Pakistan as a strategy game](/pakistanciv/)**: an explorable hex map of Pakistan built from Census 2023 and other public data, with 29 lenses, district panels and city views, and a source named for every figure. Inspired by Andrej Karpathy's [usaciv](https://karpathy.ai/usaciv). Code: [hammadtq/pakistanciv](https://github.com/hammadtq/pakistanciv).
 
 ## Finance
 
