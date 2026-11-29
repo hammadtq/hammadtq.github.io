@@ -18,9 +18,9 @@ minimal_mistakes_skin    : "default" # "air", "aqua", "contrast", "dark", "dirt"
 locale                   : "en-US"
 title                    : "Hammad Tariq"
 title_separator          : "-"
-subtitle                 : "Systems, Strategy & Software"
+subtitle                 : "AI infrastructure, intelligent agents and learning systems"
 name                     : "Hammad Tariq"
-description              : "Technical blog by Hammad Tariq exploring AI agents, infrastructure, decentralized identity, strategy frameworks, and systems thinking."
+description              : "Technical blog by Hammad Tariq on AI infrastructure, intelligent agents and learning systems: search and retrieval for agents, agentic reinforcement learning, continual learning, and agent identity and security."
 url                      : "https://hammadtariq.com"
 baseurl                  : ""
 repository               : "hammadtq/hammadtq.github.io"
@@ -110,7 +110,7 @@ analytics:
 author:
   name             : "Hammad Tariq"
   avatar           : "/assets/images/bio-photo.jpg"
-  bio              : "Founder with a background in cryptography, AI and finance. Building tools for AI agents."
+  bio              : "Co-founder at Jevlin. Working on AI infrastructure, intelligent agents and learning systems."
   location         : "Building in Public"
   email            :
   links:

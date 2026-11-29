@@ -3,14 +3,18 @@ title: "About"
 layout: single
 permalink: /about/
 author_profile: true
-description: "Hammad Tariq is a technical founder with a background in cryptography, AI and finance. He builds tools for AI agents, including Attach and OpenBotAuth, and HamariHawa, a live air-pollution map of Pakistan and India."
+description: "Hammad Tariq is an engineer and technology entrepreneur working on infrastructure for AI agents and systems that learn from experience. He is co-founder of Jevlin, search infrastructure for AI agents, and works on continual learning at Polygramme."
 ---
 
-I'm Hammad Tariq, a technical founder. My background is in cryptography, AI and finance. Over the years that has meant zero-knowledge proofs and Bitcoin infrastructure, then DeFi and Bitcoin staking. These days it means tools for AI agents.
+I'm Hammad Tariq, an engineer and technology entrepreneur. I work on infrastructure for AI agents and systems that learn from experience.
 
-Right now I work on agent identity and security through [OpenBotAuth](https://openbotauth.org) and [Attach](https://attach.dev), and run [HamariHawa](https://hamarihawa.org/), a live map of crop fires and air pollution over Pakistan and India. Everything I've built, with links to the code, is on the [projects page](/projects/).
+At [Jevlin](https://jevlin.ai), where I'm a co-founder, we're building search infrastructure for AI agents: unified retrieval across search providers, search observability, historical web retrieval and rollout tracking for reinforcement learning.
 
-I write here about what I learn along the way.
+At [Polygramme](https://polygramme.com), we're exploring how AI models can improve through experience, evaluation and post-training. I'm particularly interested in agentic reinforcement learning, continual learning, search and retrieval, and the infrastructure needed to make these systems reliable in production.
+
+My background is in cryptography, AI and finance. Before this I worked on zero-knowledge proofs and Bitcoin infrastructure, then DeFi and Bitcoin staking, then identity and security for AI agents through [OpenBotAuth](https://openbotauth.org) and [Attach](https://attach.dev). I also run [HamariHawa](https://hamarihawa.org/), a live map of crop fires and air pollution over Pakistan and India. Everything I've built, with links to the code, is on the [projects page](/projects/).
+
+I write here about what I learn along the way, and I enjoy comparing notes with researchers, engineers and founders building in these areas.
 
 ## What I write about
 

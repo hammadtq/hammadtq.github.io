@@ -5,7 +5,7 @@ sitemap: false
 ---
 # Hammad Tariq
 
-> Personal technical blog of Hammad Tariq, a technical founder building identity and security infrastructure for AI agents (OpenBotAuth, Attach) and HamariHawa, a live map of crop fires and air pollution over Pakistan and India. Posts cover agent identity and authentication, Web Bot Auth and HTTP Message Signatures, agent security, confidential AI inference, and startup strategy.
+> Personal technical blog of Hammad Tariq, an engineer and technology entrepreneur working on AI infrastructure, intelligent agents and learning systems. He is co-founder of Jevlin (search infrastructure for AI agents) and works on continual learning at Polygramme. Posts cover agent identity and authentication, Web Bot Auth and HTTP Message Signatures, agent security, confidential AI inference, and startup strategy.
 
 Site: {{ site.url }}
 About the author: {{ '/about/' | absolute_url }}
@@ -15,7 +15,9 @@ Last updated: {{ site.time | date: "%Y-%m-%d" }}
 
 ## About the Author
 
-Hammad Tariq is a technical founder. His work spans:
+Hammad Tariq is an engineer and technology entrepreneur, and co-founder of Jevlin. His work spans:
+- Search infrastructure for AI agents (Jevlin): unified retrieval across search providers, search observability, historical web retrieval and rollout tracking for reinforcement learning
+- Agentic reinforcement learning, continual learning and post-training (Polygramme)
 - Identity and authentication for AI agents (OpenBotAuth, Web Bot Auth, RFC 9421)
 - Security for AI agents and coding assistants (Attach Gateway, attach-guard)
 - Air quality and climate data (HamariHawa)
