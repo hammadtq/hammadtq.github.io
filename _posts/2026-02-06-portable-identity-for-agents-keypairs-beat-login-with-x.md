@@ -38,7 +38,7 @@ That's not just inconvenient. It creates two big failures:
 
 The fix is not "better OAuth." The fix is **cryptographic identity**: an agent owns a **single keypair** and uses it everywhere—signing artifacts, signing requests, building reputation—while OAuth/OIDC stays where it belongs: human consent and account binding.
 
-This is the core idea behind [**OpenBotAuth**](https://openbotauth.org) and the IETF **Web Bot Auth (WBA)** direction: *bots authenticate like machines, not like humans.* You can read more about the architecture and specs in the [OpenBotAuth documentation](https://docs.openbotauth.org/).
+This is the core idea behind [**OpenBotAuth**](https://github.com/OpenBotAuth/openbotauth) and the IETF **Web Bot Auth (WBA)** direction: *bots authenticate like machines, not like humans.* You can read more about the architecture and specs in the [OpenBotAuth documentation](https://docs.openbotauth.org/).
 
 ---
 
@@ -162,7 +162,7 @@ So the same keypair can unify:
 
 That's the "one keypair everywhere" story—grounded in web primitives.
 
-[OpenBotAuth](https://openbotauth.org) is the open-source reference implementation for this direction. The [OpenBotRegistry](https://docs.openbotauth.org/architecture/openbotregistry) lets developers host their agent keys by logging in with GitHub—no domain purchase or DNS verification needed. Publishers can point to the registry to block unverified scrapers and monetize legitimate agent traffic. There's a [WordPress plugin](https://docs.openbotauth.org/plugins/overview) available today, with SDKs for [Node.js/TypeScript](https://docs.openbotauth.org/sdks/node.js-typescript) and [Python](https://docs.openbotauth.org/sdks/python).
+[OpenBotAuth](https://github.com/OpenBotAuth/openbotauth) is the open-source reference implementation for this direction. The [OpenBotRegistry](https://docs.openbotauth.org/architecture/openbotregistry) lets developers host their agent keys by logging in with GitHub—no domain purchase or DNS verification needed. Publishers can point to the registry to block unverified scrapers and monetize legitimate agent traffic. There's a [WordPress plugin](https://docs.openbotauth.org/plugins/overview) available today, with SDKs for [Node.js/TypeScript](https://docs.openbotauth.org/sdks/node.js-typescript) and [Python](https://docs.openbotauth.org/sdks/python).
 
 ---
 
@@ -378,7 +378,7 @@ OAuth/OIDC will still matter—especially for humans, consent, and recovery. But
 
 ### Further reading (specs / concepts / projects)
 
-* [OpenBotAuth](https://openbotauth.org) — open-source portable identity and authentication for AI agents
+* [OpenBotAuth](https://github.com/OpenBotAuth/openbotauth) — open-source portable identity and authentication for AI agents
 * [OpenBotAuth Documentation](https://docs.openbotauth.org/) — architecture, SDKs, plugins, proxy
 * [OpenBotRegistry](https://docs.openbotauth.org/architecture/openbotregistry) — agent key hosting via GitHub login
 * [OpenBotAuth WordPress Plugin](https://docs.openbotauth.org/plugins/overview) — publisher-side bot policy verification
