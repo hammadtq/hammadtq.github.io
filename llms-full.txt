@@ -21,7 +21,7 @@ Twitter: @hammadtariq
 GitHub: github.com/hammadtq
 Website: {{ site.url }}
 About: {{ '/about/' | absolute_url }}
-Projects: Jevlin (https://jevlin.ai), search infrastructure for AI agents. Polygramme (https://polygramme.com), continual learning for agents. HamariHawa (https://hamarihawa.org/), founder. A live satellite map of crop fires, smoke and air pollution over Pakistan and India. Also OpenBotAuth (https://openbotauth.org) and Attach (https://attach.dev).
+Projects: Jevlin (https://jevlin.ai), search infrastructure for AI agents. Polygramme (https://polygramme.com), continual learning for agents. HamariHawa (https://hamarihawa.org/), founder. A live satellite map of crop fires, smoke and air pollution over Pakistan and India. Also OpenBotAuth (https://github.com/OpenBotAuth/openbotauth) and Attach (https://attach.dev).
 {% for post in site.posts %}
 ================================================================================
 ARTICLE {{ forloop.index0 }}: {{ post.title }}

@@ -29,7 +29,7 @@ Not as a buzzword. As the pragmatic answer to a question every enterprise (and h
 
 > "How do we give an agent real capabilities without turning the system into a liability?"
 
-This post is a builder's view of policy as code—why it's becoming necessary, what it should control, and how audits + observability stop being optional once agents act in the real world. I'll use examples from things I've been building and thinking about lately—[Attach.dev](https://attach.dev) (a gateway/runtime), [OpenBotAuth](https://openbotauth.org) (cryptographic agent identity), and OpenClaw (agent tooling + orchestration).
+This post is a builder's view of policy as code—why it's becoming necessary, what it should control, and how audits + observability stop being optional once agents act in the real world. I'll use examples from things I've been building and thinking about lately—[Attach.dev](https://attach.dev) (a gateway/runtime), [OpenBotAuth](https://github.com/OpenBotAuth/openbotauth) (cryptographic agent identity), and OpenClaw (agent tooling + orchestration).
 
 ---
 
@@ -90,7 +90,7 @@ Humans have SSO and device posture. Agents need something comparable.
 
 This is where **cryptographic identity** becomes useful: the agent signs its actions. You can verify *which agent* did the thing, independent of which platform it ran on.
 
-This is the role [OpenBotAuth](https://openbotauth.org) plays in my stack: a portable identity for agents (keys the agent controls), so a request or action can be verified as coming from a specific agent identity, not just "some API key in a container." For more on this, see [Portable Identity for Agents](/startups/portable-identity-for-agents-keypairs-beat-login-with-x/).
+This is the role [OpenBotAuth](https://github.com/OpenBotAuth/openbotauth) plays in my stack: a portable identity for agents (keys the agent controls), so a request or action can be verified as coming from a specific agent identity, not just "some API key in a container." For more on this, see [Portable Identity for Agents](/startups/portable-identity-for-agents-keypairs-beat-login-with-x/).
 
 ### B) Authorization — "What is allowed, under what conditions?"
 

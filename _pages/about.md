@@ -12,7 +12,7 @@ At [Jevlin](https://jevlin.ai), where I'm a co-founder, we're building search in
 
 At [Polygramme](https://polygramme.com), we're exploring how AI models can improve through experience, evaluation and post-training. I'm particularly interested in agentic reinforcement learning, continual learning, search and retrieval, and the infrastructure needed to make these systems reliable in production.
 
-My background is in cryptography, AI and finance. Before this I worked on zero-knowledge proofs and Bitcoin infrastructure, then DeFi and Bitcoin staking, then identity and security for AI agents through [OpenBotAuth](https://openbotauth.org) and [Attach](https://attach.dev). I also run [HamariHawa](https://hamarihawa.org/), a live map of crop fires and air pollution over Pakistan and India. Everything I've built, with links to the code, is on the [projects page](/projects/).
+My background is in cryptography, AI and finance. Before this I worked on zero-knowledge proofs and Bitcoin infrastructure, then DeFi and Bitcoin staking, then identity and security for AI agents through [OpenBotAuth](https://github.com/OpenBotAuth/openbotauth) and [Attach](https://attach.dev). I also run [HamariHawa](https://hamarihawa.org/), a live map of crop fires and air pollution over Pakistan and India. Everything I've built, with links to the code, is on the [projects page](/projects/).
 
 I write here about what I learn along the way, and I enjoy comparing notes with researchers, engineers and founders building in these areas.
 

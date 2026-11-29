@@ -28,7 +28,7 @@ Hammad Tariq is an engineer and technology entrepreneur, and co-founder of Jevli
 - [HamariHawa](https://hamarihawa.org/): founder. Live satellite map of crop fires, smoke, traffic NO2 and air pollution over Pakistan and India, with health guidance for 58 cities in English, Urdu and Hindi.
 - [Pakistan as a strategy game](https://hammadtariq.com/pakistanciv/): explorable hex map of Pakistan built from Census 2023 and other public data; every figure names its source. Code: https://github.com/hammadtq/pakistanciv
 - [Jevlin](https://jevlin.ai): SuperSearch for coding agents; one call fans out across eight search engines, attributes every result to the engines that found it, and returns a receipt per engine. Open-source client: https://github.com/jevlinai/jevlin-go
-- [OpenBotAuth](https://openbotauth.org): open-source reference implementation of Web Bot Auth (docs: https://docs.openbotauth.org/)
+- [OpenBotAuth](https://github.com/OpenBotAuth/openbotauth): open-source reference implementation of Web Bot Auth (docs: https://docs.openbotauth.org/)
 - [Attach](https://attach.dev): auth gateway and security tooling for AI agents, including [Attach Gateway](https://github.com/attach-dev/attach-gateway) and [attach-guard](https://attach.dev/attach-guard)
 - [AgentFiles](https://agentfiles.io): open-core artifact layer for multi-agent workflows (self-hostable API, CLI, MCP server)
 - [Polygramme](https://polygramme.com): continual learning for agents; [rlcli](https://github.com/polygramme/rlcli) turns agent traces into sandbox tasks and trains with RL

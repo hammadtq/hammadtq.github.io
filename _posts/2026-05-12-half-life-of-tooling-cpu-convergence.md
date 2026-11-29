@@ -134,7 +134,7 @@ The harder, longer-lived layer is the core AI work:
 - the harness around the model
 - the memory and state layer
 - the evaluation and reward signals
-- the policy and identity layer (this is where I have been spending time with [Attach](https://attach.dev) and [OpenBotAuth](https://openbotauth.org))
+- the policy and identity layer (this is where I have been spending time with [Attach](https://attach.dev) and [OpenBotAuth](https://github.com/OpenBotAuth/openbotauth))
 - the data that feeds it
 - the infrastructure that the model cannot generate on its own
 
