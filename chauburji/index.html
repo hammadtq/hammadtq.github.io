@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#141910"><title>Chauburji · Lahore, 1646</title><link rel="icon" href="data:,">
+  <meta name="description" content="Explore a 3D reconstruction of Lahore’s Chauburji in 1646. Walk through the tiled gateway into an imagined Mughal garden or take a cinematic tour.">
+  <link rel="canonical" href="https://hammadtariq.com/chauburji/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Chauburji · Lahore, 1646">
+  <meta property="og:description" content="Explore a 3D reconstruction of Lahore’s Chauburji in 1646. Walk through the tiled gateway into an imagined Mughal garden or take a cinematic tour.">
+  <meta property="og:url" content="https://hammadtariq.com/chauburji/">
+  <meta property="og:image" content="https://hammadtariq.com/chauburji/preview.jpg">
+  <meta property="og:image:width" content="1400">
+  <meta property="og:image:height" content="757">
+  <meta property="og:image:alt" content="Chauburji’s four towers and tiled gateway in golden light, seen from the approach in the 3D reconstruction">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="module" crossorigin src="./assets/index-C_ZOWIrg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-CutiogAu.css">
+</head>
+<body class="intro loading">
+<canvas id="world" aria-label="Chauburji and the reconstructed Mughal garden"></canvas>
+<div id="shade"></div>
+<svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0" aria-hidden="true">
+<defs>
+<g id="petal"><path d="M0 0Q-12-13 0-26Q12-13 0 0ZM0-7L0-19 M-5-21L0-30L5-21"/></g>
+<symbol id="flower" viewBox="-32 -32 64 64"><g stroke="currentColor" fill="none" stroke-width="1.5"><use href="#petal"/><use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/><use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/><use href="#petal" transform="rotate(315)"/><circle r="6" fill="#46361e"/><circle r="2" fill="currentColor"/></g></symbol>
+<symbol id="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.6"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2.3 2.3m11.4 11.4L20 20M4 20l2.3-2.3M17.7 6.3L20 4"/></symbol>
+<symbol id="setting" viewBox="0 0 24 24"><path d="M2 17h20M6 21h12M6 17a6 6 0 0 1 12 0M12 3v4M3.8 7l2.3 2.3M20.2 7l-2.3 2.3M1 12l2.5.8M23 12l-2.5.8"/></symbol>
+<symbol id="moon" viewBox="0 0 24 24"><path d="M21 14a9 9 0 1 1-11-11 8 8 0 0 0 11 11Z"/></symbol>
+<symbol id="speaker" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm12-1a5.5 5.5 0 0 1 0 8m3-11a9.5 9.5 0 0 1 0 14"/></symbol>
+<symbol id="silent" viewBox="0 0 24 24"><path d="M3 9v6h4l5 4V5L7 9H3Zm13 1 5 5m-5 0 5-5"/></symbol>
+<symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6.7 4.5L19 12 6.7 19.5Z" fill="currentColor"/></symbol>
+<symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="7"/><path d="M12 6v4"/></symbol>
+</defs></svg>
+<header><button class="brand" title="Return to title" aria-label="Return to title"><svg><use href="#flower"/></svg><span>LAHORE <i></i> 1646</span></button>
+<nav><div class="time">
+<button id="time" aria-expanded="false" aria-label="Change time of day"><svg><use href="#setting"/></svg><span>Golden Hour</span><svg class="chev" viewBox="0 0 16 16"><path d="M3 6l5 5 5-5"/></svg></button>
+<div id="choices" hidden><button><svg><use href="#setting"/></svg>Golden Hour</button><button><svg><use href="#sun"/></svg>Midday</button><button><svg><use href="#moon"/></svg>Dusk</button></div></div>
+<button id="sound" class="round" title="Mute sound (M)" aria-label="Mute sound"><svg><use href="#speaker"/></svg></button>
+<button id="fullscreen" class="round" title="Toggle fullscreen" aria-label="Toggle fullscreen"><svg><use href="#expand"/></svg></button></nav></header>
+<main><div class="eyebrow"><span class="orn"></span> The lost garden</div>
+<h1>Chauburji</h1>
+<p>Step through the four-towered gateway into the lost Mughal garden of Lahore.</p>
+<div class="actions">
+<button id="enter">Enter Garden <svg viewBox="0 0 24 24"><path d="M2 12h19m-7-7 7 7-7 7"/></svg></button>
+<button id="watch"><svg><use href="#play"/></svg>Cinematic Tour</button>
+</div></main>
+<div id="markers"></div><div id="aim"></div><div id="touch"></div>
+<button id="prompt" hidden></button>
+<footer><div class="hints">
+<span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> Move</span><span><svg><use href="#mouse"/></svg>Look</span>
+<span><kbd>E</kbd> Discover</span><span class="escape"><kbd>Esc</kbd> Cursor</span></div>
+<button id="tour" class="game"><svg><use href="#play"/></svg><span>Cinematic Tour</span></button>
+<button id="notes"><svg><use href="#book"/></svg><span>Field notes</span></button></footer>
+<div id="timeline"></div>
+<dialog><button class="round" id="close" aria-label="Close">×</button>
+<div id="category" class="eyebrow"></div><h2></h2><div id="description"></div><div id="index"></div></dialog>
+<div id="splash"><svg><use href="#flower"/></svg><span>Opening the garden…</span></div>
+</body></html>
