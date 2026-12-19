@@ -3,7 +3,7 @@ title: "Projects"
 layout: single
 permalink: /projects/
 author_profile: true
-description: "Projects by Hammad Tariq: Jevlin, Attach, OpenBotAuth, AgentFiles and Polygramme for AI agents; HamariHawa for air-quality data and a hex map of Pakistan from census data; a 3D reconstruction of Chauburji in Lahore; Explore 1675 Lahore, a browser game; Motif for Bitcoin staking; and earlier cryptography and IoT work."
+description: "Projects by Hammad Tariq: Jevlin, Attach, OpenBotAuth, AgentFiles and Polygramme for AI agents; HamariHawa for air-quality data and a hex map of Pakistan from census data; Explore 1675 Lahore, a browser game; Motif for Bitcoin staking; and earlier cryptography and IoT work."
 ---
 
 My background is in cryptography, AI and finance. These are the projects I've built or lead, newest first. Most are open source.
@@ -28,7 +28,6 @@ My background is in cryptography, AI and finance. These are the projects I've bu
 
 ## Interactive history
 
-- **[Chauburji, Lahore, 1646](/chauburji/)** lets you walk through the four-towered gateway, follow the water channels into the lost Mughal garden, or take a short cinematic tour. The Three.js scene uses a Blender model of the gateway. The garden layout and tower cupolas are conjectural.
 - **[Explore 1675 Lahore](https://lahore1675.com)**: a free browser game where you ride an elephant through old Lahore as it stood in 1675. It runs in 3D in Chrome and Safari, with a lighter picture game for other devices, and needs no download or sign-up.
 
 ## Finance
