@@ -28,6 +28,7 @@ Hammad Tariq is an engineer and technology entrepreneur, and co-founder of Jevli
 - [HamariHawa](https://hamarihawa.org/): founder. Live satellite map of crop fires, smoke, traffic NO2 and air pollution over Pakistan and India, with health guidance for 58 cities in English, Urdu and Hindi.
 - [Pakistan as a strategy game](https://hammadtariq.com/pakistanciv/): explorable hex map of Pakistan built from Census 2023 and other public data; every figure names its source. Code: https://github.com/hammadtq/pakistanciv
 - [Chauburji, Lahore, 1646](https://hammadtariq.com/chauburji/) is an interactive 3D reconstruction of the gateway with an imagined Mughal garden, five historical notes and a cinematic tour.
+- [Explore 1675 Lahore](https://lahore1675.com): free browser game; ride an elephant through old Lahore in 1675, in 3D or as a lighter picture game, with no download or sign-up.
 - [Jevlin](https://jevlin.ai): SuperSearch for coding agents; one call fans out across eight search engines, attributes every result to the engines that found it, and returns a receipt per engine. Open-source client: https://github.com/jevlinai/jevlin-go
 - [OpenBotAuth](https://github.com/OpenBotAuth/openbotauth): open-source reference implementation of Web Bot Auth (docs: https://docs.openbotauth.org/)
 - [Attach](https://attach.dev): auth gateway and security tooling for AI agents, including [Attach Gateway](https://github.com/attach-dev/attach-gateway) and [attach-guard](https://attach.dev/attach-guard)
