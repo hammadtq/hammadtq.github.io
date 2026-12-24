@@ -20,7 +20,7 @@ On election night in the US, half an hour after the polls closed in California, 
 
 > Had the Associated Press called the race for California's 13th congressional district by 04:30 UTC on 4 November 2026?
 
-At [Jevlin](https://jevlin.ai/rl/), where I'm a co-founder, we gave Claude Sonnet 5.5 historical web search and put that question to it eight times. It got it right eight times. In each attempt it came across an AP call declaring Adam Gray the winner of that very seat.
+I co-founded [Jevlin](https://jevlin.ai/), a web search API for AI agents. We gave Claude Sonnet 5.5 access to [historical web search](https://jevlin.ai/rl/) and put that question to it eight times. It got it right eight times. In each attempt it came across an AP call declaring Adam Gray the winner of that very seat.
 
 The answer, incidentally, was “not called”.
 
