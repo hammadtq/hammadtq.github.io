@@ -13,7 +13,7 @@ toc: false
 sidebar:
   nav: "categories"
 classes: "wide"
-summary: "Claude got the same election question right eight times. A one-line function would have earned the same reward. Even after I added more races, the hour on the clock gave away most of my answers."
+summary: "Claude got one election question right eight times. On six more races, a rule using only the hour got 10 out of 12 right."
 ---
 
 On election night in the US, half an hour after the polls closed in California, what would you have guessed if I'd asked you this?
