@@ -35,7 +35,18 @@ Experiment: {{ post.trace_code }}
 Transcript: {{ post.url | absolute_url }}#transcript
 {% endif %}{% if post.summary %}Summary: {{ post.summary }}
 {% endif %}
-{{ post.content | replace: "<h2", "## <h2" | replace: "<h3", "### <h3" | replace: "<h4", "#### <h4" | replace: "<li>", "- <li>" | replace: "<li ", "- <li " | replace: "</p>", nl | strip_html | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&rsquo;", "’" | replace: "&lsquo;", "‘" | replace: "&ldquo;", "“" | replace: "&rdquo;", "”" | replace: "&ndash;", "–" | replace: "&mdash;", "—" | replace: "&hellip;", "…" | replace: "&nbsp;", " " | strip }}
+{% assign article = post.content -%}
+{% if post.trace_id -%}
+  {% comment %}Use the static explanation in place of the interactive controls. Keep the measured columns separate when stripping HTML.{% endcomment -%}
+  {% assign sections = article | split: '<div class="smt-edit" hidden>' -%}
+  {% if sections.size == 2 and sections.last contains '<noscript>' -%}
+    {% assign fallback = sections.last | split: '<noscript>' | last -%}
+    {% assign article = sections.first | append: fallback -%}
+  {% endif -%}
+  {% assign article = article | replace: '</th>', ' | ' | replace: '</td>', ' | ' | replace: ' | </tr>', '</tr>' -%}
+  {% assign article = article | replace: '</strong><span>', ' · ' | replace: '</a><a ', ' · <a ' -%}
+{% endif -%}
+{{ article | replace: "<h2", "## <h2" | replace: "<h3", "### <h3" | replace: "<h4", "#### <h4" | replace: "<li>", "- <li>" | replace: "<li ", "- <li " | replace: "</p>", nl | strip_html | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&rsquo;", "’" | replace: "&lsquo;", "‘" | replace: "&ldquo;", "“" | replace: "&rdquo;", "”" | replace: "&ndash;", "–" | replace: "&mdash;", "—" | replace: "&hellip;", "…" | replace: "&nbsp;", " " | strip }}
 {% endfor %}
 ================================================================================
 END OF FULL CONTENT
