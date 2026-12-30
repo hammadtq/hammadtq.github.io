@@ -1,35 +1,21 @@
-{% capture logo_path %}{{ site.logo }}{% endcapture %}
-
-<div class="masthead">
-  <div class="masthead__inner-wrap">
-    <div class="masthead__menu">
-      <nav id="site-nav" class="greedy-nav">
-        {% unless logo_path == empty %}
-          <a class="site-logo" href="{{ '/' | relative_url }}"><img src="{{ logo_path | relative_url }}" alt="{{ site.masthead_title | default: site.title }}"></a>
-        {% endunless %}
-        <a class="site-title" href="{{ '/' | relative_url }}">
-          {{ site.masthead_title | default: site.title }}
-          {% if site.subtitle %}<span class="site-subtitle">{{ site.subtitle }}</span>{% endif %}
-        </a>
-        <ul class="visible-links">
-          {%- for link in site.data.navigation.main -%}
-            <li class="masthead__menu-item">
-              <a href="{{ link.url | relative_url }}"{% if link.description %} title="{{ link.description }}"{% endif %}>{{ link.title }}</a>
-            </li>
-          {%- endfor -%}
-        </ul>
-        {% if site.search == true %}
-        <button class="search__toggle" type="button">
-          <span class="visually-hidden">{{ site.data.ui-text[site.locale].search_label | default: "Toggle search" }}</span>
-          <i class="fas fa-search"></i>
-        </button>
-        {% endif %}
-        <button class="greedy-nav__toggle hidden" type="button">
-          <span class="visually-hidden">{{ site.data.ui-text[site.locale].menu_label | default: "Toggle menu" }}</span>
-          <div class="navicon"></div>
-        </button>
-        <ul class="hidden-links hidden"></ul>
-      </nav>
-    </div>
-  </div>
-</div>
+<header class="masthead">
+  <nav class="folio mast" id="site-nav" aria-label="Main">
+    <a class="wordmark" href="{{ '/' | relative_url }}">
+      <img src="{{ '/assets/images/horizon.svg' | relative_url }}" width="39" height="36" alt="">
+      {{ site.masthead_title | default: site.title | escape }}
+    </a>
+    <ul class="mast-links">
+      {% for item in site.data.navigation.main %}
+        <li><a href="{{ item.url | relative_url }}"{% if page.url == item.url %} aria-current="page"{% elsif item.url == '/trace/' and page.trace_series %} aria-current="true"{% elsif item.url == '/' and page.layout == 'single' and page.date %} aria-current="true"{% endif %}>{{ item.title | escape }}</a></li>
+      {% endfor %}
+    </ul>
+    {% if site.search %}
+      <button class="search__toggle" type="button" aria-label="Toggle search" aria-controls="site-search">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" aria-hidden="true">
+          <g class="magnifier"><circle cx="10.3" cy="10.3" r="7"/><path d="m15.5 15.5 5.4 5.4"/></g>
+          <path class="close-search" d="m5 5 14 14M5 19 19 5"/>
+        </svg>
+      </button>
+    {% endif %}
+  </nav>
+</header>

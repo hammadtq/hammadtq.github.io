@@ -1,0 +1,2 @@
+{%- comment -%}Pages renders in UTC. Display the Karachi date while keeping the original timestamp in feeds and metadata.{%- endcomment -%}
+<time class="dt-published" datetime="{{ include.stamp | date_to_xmlschema }}">{{ include.stamp | date: "%s" | plus: 18000 | date: include.format }}</time>

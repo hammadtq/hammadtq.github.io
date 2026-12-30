@@ -16,6 +16,7 @@ var store = [
       {%- endif -%}
       {
         "title": {{ doc.title | jsonify }},
+        "summary": {{ doc.summary | default: doc.excerpt | strip_html | strip | jsonify }},
         "excerpt":
           {%- if site.search_full_content == true -%}
             {{ doc.content | newline_to_br |
@@ -54,6 +55,7 @@ var store = [
     {%- endif -%}
   {
     "title": {{ doc.title | jsonify }},
+    "summary": {{ doc.summary | default: doc.excerpt | strip_html | strip | jsonify }},
     "excerpt":
         {%- if site.search_full_content == true -%}
           {{ doc.content | newline_to_br |

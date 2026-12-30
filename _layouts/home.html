@@ -1,22 +1,42 @@
 ---
-layout: archive
+layout: default
 ---
+<main id="main" class="folio front">
+  <header class="cover">
+    <div>
+      <h1>Essays <span>&amp;</span> <em>experiments</em><b>.</b></h1>
+      <p>I’m Hammad, co-founder of <a href="https://jevlin.ai/">Jevlin</a>. I write about how AI agents search, learn and sometimes fool us.</p>
+    </div>
+    <img class="landscape" width="760" height="390" src="{{ '/assets/images/landscape.svg' | relative_url }}" alt="">
+  </header>
 
-{{ content }}
+  {{ content }}
+  {% assign films = site.posts | where: "trace_series", true %}
+  {% assign film = films | first %}
+  {% if film %}
+    <article class="feature">
+      <a href="{{ film.url | relative_url }}" class="still" aria-label="Watch {{ film.title | escape }} ({{ film.trace_length }})">
+        <img src="{{ film.header.og_image | relative_url }}" width="1280" height="640" alt="">
+        <span aria-hidden="true"><svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor"><path d="M2 1v10l9-5z"/></svg>{{ film.trace_length }}</span>
+      </a>
+      <div>
+        <a class="film-series eyebrow" href="{{ '/trace/' | relative_url }}">{% include trace/mark.svg %} Show Me the Trace</a>
+        <h2><a href="{{ film.url | relative_url }}">{{ film.title | escape }}</a></h2>
+        <p>{{ film.excerpt | strip_html | strip | escape }}</p>
+        <a class="action" href="{{ film.url | relative_url }}">Watch and try the experiment <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+  {% endif %}
 
-<h3 class="archive__subtitle">{{ site.data.ui-text[site.locale].recent_posts | default: "Recent Posts" }}</h3>
-
-{% if paginator %}
-  {% assign posts = paginator.posts %}
-{% else %}
-  {% assign posts = site.posts %}
-{% endif %}
-
-{% assign entries_layout = page.entries_layout | default: 'list' %}
-<div class="entries-{{ entries_layout }}">
-  {% for post in posts %}
-    {% include archive-single.html type=entries_layout %}
-  {% endfor %}
-</div>
-
-{% include paginator.html %}
+  <section class="writing" id="writing" aria-labelledby="writing-title">
+    <header class="section-head">
+      <h2 id="writing-title">Writing</h2>
+      <a class="action" href="{{ '/categories/' | relative_url }}">By category <span aria-hidden="true">→</span></a>
+    </header>
+    <ol class="entries">
+      {% for essay in site.posts %}
+        {% unless essay.trace_series %}{% include journal-entry.html %}{% endunless %}
+      {% endfor %}
+    </ol>
+  </section>
+</main>
