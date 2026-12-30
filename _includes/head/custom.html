@@ -2,7 +2,11 @@
 
 <!-- AI/LLM Discoverability Meta Tags -->
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+{% if page.trace_series %}
+<link rel="stylesheet" href="{{ '/assets/trace/trace.css' | relative_url }}">
+{% else %}
 <meta name="ai-content-declaration" content="human-authored">
+{% endif %}
 <meta name="generator" content="Jekyll with AI-assisted editing">
 
 <!-- Link to LLM-optimized content -->
@@ -13,12 +17,17 @@
 <!-- AI Plugin Discovery -->
 <link rel="ai-plugin" href="{{ '/.well-known/ai-plugin.json' | absolute_url }}">
 
+{% if page.trace_series %}
+<meta name="DC.subject" content="AI agents, search, reinforcement learning and evaluation">
+{% else %}
 <!-- Topic/Subject Keywords for AI Understanding -->
 <meta name="keywords" content="AI agents, artificial intelligence, Web3, Ethereum, blockchain, smart contracts, RAG, retrieval augmented generation, decentralized identity, Web Bot Auth, OpenBotAuth, confidential computing, LLM infrastructure, multi-agent systems, DeFi automation, DAO governance, Hammad Tariq">
 
+<meta name="DC.subject" content="AI Agents, Web3, Ethereum, Decentralized Identity">
+{% endif %}
+
 <!-- Dublin Core Metadata for better semantic understanding -->
 <meta name="DC.creator" content="Hammad Tariq">
-<meta name="DC.subject" content="AI Agents, Web3, Ethereum, Decentralized Identity">
 <meta name="DC.type" content="Text">
 <meta name="DC.format" content="text/html">
 <meta name="DC.language" content="en">

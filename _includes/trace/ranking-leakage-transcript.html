@@ -1,0 +1,74 @@
+<details id="transcript">
+  <summary>Read the film transcript <span>{{ page.trace_length }}</span></summary>
+  <p class="smt-fine">Choose a timestamp to open that moment on YouTube.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=0">0:00</a> What is ranking leakage in search?</h3>
+<p>It’s Saturday night. Imagine your AI has to predict how people will cross this harbor tomorrow. It gets one news story. Nothing from Sunday.</p>
+<p>I built a little newspaper archive to test that rule. I searched for harbor, bridge, or ferry.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=18">0:18</a> Why a rare word matters</h3>
+<p>Look at these two Friday headlines. Same length. Both say “harbor.”</p>
+<p>Think like a librarian. If every page says “harbor,” it’s a useless clue. A rare word tells you more.</p>
+<p>Two stories mention the bridge. Only one mentions the ferry. So the ferry comes first.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=37">0:37</a> Two edits to Sunday</h3>
+<p>Now, in two Sunday stories, I change “tram” to “ferry.”</p>
+<p>Three stories mention the ferry. Still just two mention the bridge. Which word is rarer now?</p>
+<p>And look. Friday’s bridge story comes first.</p>
+<p>My date filter kept Sunday out of the results. But the search engine still counted Sunday’s stories to decide which words were rare. That’s ranking leakage.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=64">1:04</a> Count Friday alone</h3>
+<p>So I built a separate index with just Friday’s papers. Same search. Same two edits to Sunday.</p>
+<p>This time, the ferry stays first. Even its score stays the same.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=78">1:18</a> Three ways tomorrow gets in</h3>
+<p>I can think of three ways tomorrow gets into a backtest.</p>
+<p>The search returns a document that didn’t exist on Saturday. That’s document leakage.</p>
+<p>Or the date is right, the address is right, but somebody updated the article on Monday. We’ve retrieved the wrong version. That’s content leakage.</p>
+<p>Here, I checked the IDs, the dates, and every word in every result. They’re identical. Only the order changed.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=104">1:44</a> A warning for forecasters</h3>
+<p>Daniel Paleka and his coauthors flagged this risk in forecasting. I wanted an example where we could account for every number.</p>
+<p>I co-founded Jevlin. We work on search and evaluations. For this test I used SQLite’s built-in search, FTS5. You can run the whole thing offline.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=121">2:01</a> The other bridge story</h3>
+<p>Here’s the detail I left in plain sight. Under the ferry. The crew painting the bridge.</p>
+<p>My archive has twelve Friday stories. Each one is six words long. Two mention the bridge. Just one mentions the ferry.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=135">2:15</a> Word rarity and the tie</h3>
+<p>That’s the idea behind inverse document frequency. SQLite counts how many documents contain each word.</p>
+<p>Why change two words? Watch what happens after just one.</p>
+<p>There’s the bridge. But look at the scores. They’re tied.</p>
+<p>My query breaks ties by row number. Reverse that rule, and the ferry’s back.</p>
+<p>Change the second “tram” to “ferry”. Three stories now mention the ferry.</p>
+<p>The ferry’s score goes from −3.81 at the start to −2.80. The bridge hasn’t moved. SQLite puts the smaller number first. This time the bridge wins either way.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=173">2:53</a> When no one writes “ferry”</h3>
+<p>So what if nobody on Sunday writes the word “ferry”? I built a fresh archive and searched for “ferry” alone.</p>
+<p>Here’s the short report. Four words, one hit. The long one has twelve words and two hits. Four other Friday reports bring the total to thirty-two words.</p>
+<p>It’s Sunday. One reporter’s at a museum, another’s at a concert. Neither mentions the ferry.</p>
+<p>Let each write eight words. The short report wins. Now let them finish sixty-four words each. The long report wins.</p>
+<p>Two of the eight articles mention the ferry, same as before. So what moved?</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=211">3:31</a> How long is a long article?</h3>
+<p>Longer articles get more chances to mention things. The formula adjusts for that. But it needs a reference.</p>
+<p>How long is a long article? SQLite compares it to the average document in the index.</p>
+<p>The average goes from six words to twenty. Our twelve-word report starts at twice the average and ends well below it.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=230">3:50</a> Predicting the crossing</h3>
+<p>We can predict the exact moment when the extra hit pays for the extra length. Both stories get the same weight for the word “ferry”. That cancels out.</p>
+<p>Compare the length penalties per hit. The long story has two hits, so divide its penalty by two. They’re equal at an average of twelve.</p>
+<p>Eight stories, twelve words each. That’s ninety-six. Friday already has thirty-two. That leaves sixty-four, split between the two writers. Thirty-two words apiece.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=260">4:20</a> The waterline</h3>
+<p>One word to sixty-four. Above the water, the shorter report comes first.</p>
+<p>[The pen slows to a tick.]</p>
+<p>A tie. At thirty-two, the lower ID still wins. At thirty-three, the score decides. Now the agent reads the longer report.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=282">4:42</a> An independent archive</h3>
+<p>What if the search engine is just unstable?</p>
+<p>Before adding anything from Sunday, I built a separate index with just the Friday stories. I made it read-only and replayed both experiments.</p>
+<p>In that second index the scores stayed exactly the same through every edit. In the mixed one, I could reproduce both reversals, even by updating the future documents in place.</p>
+<p>One last prediction. Add four words to one unrelated Friday story and freeze that new archive. The tie should move two words earlier. It lands at thirty.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=315">5:15</a> A game with a rigged clue</h3>
+<p>Could a learner pick up on that? Here’s a tiny game.</p>
+<p>A fair coin picks the bridge or the ferry. The learner sees just the ID of the first Friday story. It guesses which crossing the coin picked. A correct guess earns one point.</p>
+<p>I rigged the experiment. I chose Sunday’s wording so the first Friday story points to the answer three times out of four.</p>
+<p>It guessed at random and kept an average reward for each guess under each ID. After 2,048 tries, it picked the better guess.</p>
+<p>Across thirty-two runs, it always followed the first result. Freeze that rule and it earns three quarters of a point on average.</p>
+<p>Make Sunday independent of the coin, and it earns half a point. Reverse the relationship, and it earns a quarter. With the Friday-only index, it earns half in all three cases.</p>
+<p>I put that shortcut there. These numbers can’t tell us whether a language model would learn one, or how common this is on the web.</p>
+<h3><a href="https://youtu.be/{{ page.trace_id }}?t=374">6:14</a> The future perturbation test</h3>
+<p>Here’s a test you can take back to your own evaluation.</p>
+<p>Keep the past fixed. Same documents, IDs, query and cutoff. Rewrite only the future.</p>
+<p>Compare the full ranking. Then look at the exact evidence that reached the agent.</p>
+<p>If a score moves, investigate. If the evidence moves, what did the agent know, and when could it have known it?</p>
+<p>[A distant boat horn]</p>
+</details>

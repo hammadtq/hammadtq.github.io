@@ -5,7 +5,7 @@ permalink: /privacy/
 author_profile: false
 ---
 
-**Last updated:** January 2026
+**Last updated:** December 2026
 
 This Privacy Policy explains how hammadtariq.com ("the Site") collects, uses, and protects information when you visit.
 
@@ -64,6 +64,7 @@ We do not sell or share your personal information with third parties for marketi
 - **Google Analytics** — for website analytics
 - **Cloudflare** — for security and CDN services
 - **GitHub Pages** — for website hosting
+- **YouTube** — [Show Me the Trace](/trace/) film pages load a YouTube player from `youtube-nocookie.com` using [privacy-enhanced mode](https://support.google.com/youtube/answer/171780).
 
 ## Your Rights
 

@@ -1,0 +1,91 @@
+---
+layout: trace
+permalink: /trace/ranking-leakage/
+title: "What is ranking leakage in search?"
+date: 2026-12-31 00:38:00 +0500
+description: "Change two Sunday headlines and see Saturday’s top result flip. A short film and a reproducible SQLite FTS5 test of ranking leakage in AI evaluations."
+summary: "Editing two Sunday headlines changed which Friday story ranked first in a synthetic SQLite FTS5 search. The date filter excluded the new articles from the results but left them in the ranking statistics. A separate Friday-only index kept its scores and order."
+excerpt: "A forecaster can read one Friday story. Edit two words in Sunday’s paper and watch which story it gets. A SQLite experiment you can run offline."
+header:
+  og_image: /assets/trace/harbor.jpg
+trace_series: true
+trace_number: "01"
+trace_hook: "I changed two words in Sunday’s paper. Saturday’s search returned a different Friday story."
+trace_id: "drQDeN0ucu4"
+trace_title: "What Is Ranking Leakage in Search? A SQLite Experiment"
+trace_date: "2026-12-29T21:01+05:00"
+trace_display: "29 December 2026"
+trace_length: "6:46"
+trace_duration: "PT6M46S"
+trace_code: "https://github.com/hammadtq/ranking-leakage"
+trace_transcript: "trace/ranking-leakage-transcript.html"
+trace_interaction: "/assets/trace/harbor.js"
+read_time: false
+tags: [retrieval, evaluation, agents, forecasting, SQLite]
+---
+<section id="experiment" aria-labelledby="question">
+  <p class="smt-label">The harbor experiment</p>
+  <h2 id="question">Which story would you read?</h2>
+  <p>It’s Saturday night. Your AI has to predict how people will cross the harbor tomorrow. It gets to read one newspaper story. I searched a fictional archive in SQLite FTS5 for <code>harbor OR bridge OR ferry</code> and excluded everything published after Saturday.</p>
+  <p>Of twelve Friday headlines, one mentions the ferry and two mention the bridge. The two leading stories are equally long. Both say “harbor.” The rarer word settles it. The ferry wins.</p>
+  <div class="smt-paper" id="press">
+    <div class="smt-paperhead"><strong>The Harbor Gazette</strong><span>Sunday edition</span></div>
+    <div class="smt-edit" hidden>
+      <p>Change <b>tram</b> to <b>ferry</b> in each headline. Watch Saturday’s result.</p>
+      <p class="smt-headline">City <button type="button" aria-pressed="false" aria-label="Switch between tram and ferry in the city headline">tram</button> workers seek new contract</p>
+      <p class="smt-headline">Night <button type="button" aria-pressed="false" aria-label="Switch between tram and ferry in the night headline">tram</button> timetable changes next week</p>
+      <div class="smt-row"><span id="tally">1 ferry story · 2 bridge stories</span><button type="button" id="reset">Reset</button></div>
+      <div class="smt-results" role="status" aria-atomic="true">
+        <div><h3>Saturday’s first result</h3><p id="first">Harbor ferry resumes service after midnight</p></div>
+        <div><h3>Friday-only index</h3><p>Harbor ferry resumes service after midnight</p></div>
+        <p id="why">The ferry is rarer. Both indexes pick the same story.</p>
+      </div>
+    </div>
+    <noscript><p>The two Sunday headlines are “City tram workers seek new contract” and “Night tram timetable changes next week.” Replacing “tram” with “ferry” first ties the scores, then puts the bridge ahead.</p></noscript>
+    <table>
+      <caption>SQLite FTS5 · lowest score wins</caption>
+      <thead><tr><th scope="col">Edits</th><th scope="col">Ferry</th><th scope="col">Bridge</th><th scope="col">Winner</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">0</th><td>−3.8067</td><td>−3.2189</td><td>Ferry</td></tr>
+        <tr><th scope="row">1</th><td>−3.2189</td><td>−3.2189</td><td>Tie</td></tr>
+        <tr><th scope="row">2</th><td>−2.7990</td><td>−3.2189</td><td>Bridge</td></tr>
+      </tbody>
+      <tfoot><tr><th scope="row">Friday only</th><td>−3.4720</td><td>−2.8702</td><td>Ferry</td></tr></tfoot>
+    </table>
+    <p class="smt-fine">These are saved <a href="https://github.com/hammadtq/ranking-leakage/blob/affebd4183fc309efac76c1068a04ebef39e1fe9/results/scores.csv">SQLite measurements</a>, rounded to four places. On a tie, my query picks the lower row ID, which belongs to the bridge. The last row is the independent control for every edit.</p>
+  </div>
+  <p><strong>Ranking leakage</strong> happens when later information changes the order of earlier search results. Here every returned article still has the same date, ID and text. With room for one story, the forecaster now reads about a bridge instead of a ferry.</p>
+</section>
+<section id="control">
+  <h2>What did the date filter miss?</h2>
+  <p>In SQLite FTS5, the date condition restricts which rows can come back. The ranking function, BM25, counts how many documents contain each word <em>across the entire index</em>. After both edits, three stories contain “ferry” and only two contain “bridge.” The bridge gets the rarity advantage. This part of the calculation is called inverse document frequency.</p>
+  <p>I built a second index from Friday alone and made it read-only. In that archive the scores stayed identical through both edits. Sunday never entered the count.</p>
+  <p>When I audit a historical search, I ask three questions.</p>
+  <ul>
+    <li><strong>Document leakage.</strong> Did the story first appear after the cutoff?</li>
+    <li><strong>Content leakage.</strong> Did this version include a later edit?</li>
+    <li><strong>Ranking leakage.</strong> Could later information have changed which story came first?</li>
+  </ul>
+</section>
+<section id="length">
+  <h2>What if Sunday’s papers never mention the ferry?</h2>
+  <p>In a second experiment I searched for just “ferry.” Two Friday reports contained it. The four-word report mentioned the ferry once. The twelve-word report mentioned it twice. I lengthened two Sunday stories about a museum and a concert. Neither mentioned the ferry.</p>
+  <p>BM25 compares a document’s length with the average across the index. When both Sunday stories reached 32 words, the Friday reports tied. At 33 words each, the longer Friday report pulled ahead. The number of stories containing “ferry” never changed.</p>
+  <p><a href="https://youtu.be/drQDeN0ucu4?t=260">Watch the crossing at 4:20</a> or <a href="https://github.com/hammadtq/ranking-leakage/blob/affebd4183fc309efac76c1068a04ebef39e1fe9/results/scores.csv#L69-L73">inspect the five rows around the tie</a>.</p>
+</section>
+<section id="audit">
+  <h2>What did the agent learn?</h2>
+  <p>In a separate game, a coin picked the bridge or the ferry. A correct guess earned one point. I gave a small learner just the ID of the first search result. I deliberately made that ID point to the right answer three times out of four. Across 32 runs it learned to follow the ID. Its expected reward fell from 0.75 to 0.50 when I broke the connection, then to 0.25 when I reversed it. With the Friday-only index it earned 0.50 throughout.</p>
+  <p>The harbor is fictional. I built the shortcut into this SQLite experiment. I didn’t test a commercial search engine or train a language model. How often this happens in real evaluations is an open question.</p>
+  <blockquote><p>Hold the past fixed. Change only the future. Does the agent still see the same evidence?</p></blockquote>
+  <p>To test for temporal leakage in a forecasting backtest, keep the past documents, IDs, timestamps, query and cutoff unchanged. Repeat the request after editing later documents. Compare the scores, the full ordering and the exact text the agent received. A score change alone might leave its observation untouched.</p>
+</section>
+<section id="reproduce">
+  <h2>Run the experiment</h2>
+  <p>Save a copy of <a href="https://github.com/hammadtq/ranking-leakage/blob/affebd4183fc309efac76c1068a04ebef39e1fe9/harbor.py">harbor.py</a> and run it with Python 3 and SQLite FTS5 enabled. It builds both indexes in memory and checks the identities and contents of the returned stories.</p>
+  <pre><code>python3 harbor.py</code></pre>
+  <p class="smt-links"><a href="https://github.com/hammadtq/ranking-leakage/tree/affebd4183fc309efac76c1068a04ebef39e1fe9">Code and methods</a><a href="https://github.com/hammadtq/ranking-leakage/blob/affebd4183fc309efac76c1068a04ebef39e1fe9/results/bandit.json">Learning trials</a><a href="https://github.com/hammadtq/ranking-leakage/archive/affebd4183fc309efac76c1068a04ebef39e1fe9.zip">Download ZIP</a></p>
+  <h3>Sources</h3>
+  <p>Daniel Paleka and colleagues discuss this risk in <a href="https://arxiv.org/pdf/2506.00723#page=4">Pitfalls in Evaluating Language Model Forecasters, §2.2</a>. The <a href="https://www.sqlite.org/fts5.html#the_bm25_function">SQLite FTS5 reference</a> gives the exact scoring rule.</p>
+  <p>Another way a benchmark can fool us is to reward a guess. I tested that in <a href="/startups/matching-claudes-perfect-score-without-reading-the-question/">I could match Claude’s perfect score without reading the question</a>.</p>
+</section>

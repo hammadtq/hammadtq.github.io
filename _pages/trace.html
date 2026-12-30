@@ -1,0 +1,53 @@
+---
+layout: default
+permalink: /trace/
+title: "Show Me the Trace"
+description: "Short films and reproducible experiments by Hammad Tariq on AI agents, retrieval and reinforcement learning. Watch each investigation and run the code."
+trace_series: true
+header:
+  og_image: /assets/trace/harbor.jpg
+---
+{% assign films = site.posts | where: "trace_series", true %}
+<main id="main" class="smt smt-index">
+  <header class="smt-dark">
+    <div class="smt-room">
+      <p class="smt-name">{% include trace/mark.svg %} <span>Experiments in machine intelligence</span></p>
+      <h1>Show Me the <em>Trace</em></h1>
+      <p class="smt-deck">What did the agent see? Which action earned the reward? I make short films about AI and publish the experiments so you can run them yourself.</p>
+      <p class="smt-links"><a href="/about/">Hammad Tariq</a> <a href="https://www.youtube.com/@ShowMeTheTrace">Follow on YouTube <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </header>
+  <section class="smt-shelf smt-room" id="series" aria-label="Investigations">
+    {% for film in films %}
+    <article>
+      <a class="smt-poster" href="{{ film.url | relative_url }}" aria-label="Watch {{ film.title | escape }} ({{ film.trace_length }})">
+        <img src="{{ film.header.og_image | relative_url }}" width="1280" height="640" alt="">
+        <span class="smt-duration">{{ film.trace_length }}</span>
+      </a>
+      <div>
+        <p class="smt-label">Investigation {{ film.trace_number }} <span aria-hidden="true">/</span> <time datetime="{{ film.trace_date }}">{{ film.trace_display }}</time></p>
+        <h2><a href="{{ film.url | relative_url }}">{{ film.title | escape }}</a></h2>
+        <p>{{ film.excerpt | strip_html | strip }}</p>
+        <a class="smt-next" href="{{ film.url | relative_url }}">Watch and try it <span aria-hidden="true">→</span></a>
+      </div>
+    </article>
+    {% endfor %}
+  </section>
+  <footer class="smt-colophon smt-room">
+    <p>An independent series by <a href="/about/">Hammad Tariq</a>, co-founder of Jevlin. Each investigation includes the method, the evidence and what remains uncertain.</p>
+    <a href="/feed.xml">All writing via RSS</a>
+  </footer>
+</main>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "CreativeWorkSeries",
+  "@id": "{{ '/trace/#series' | absolute_url }}",
+  "name": {{ page.title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "url": "{{ page.url | absolute_url }}",
+  "author": {"@type":"Person","@id":"{{ '/#me' | absolute_url }}","name":"Hammad Tariq"},
+  "sameAs": "https://www.youtube.com/@ShowMeTheTrace"
+}
+</script>

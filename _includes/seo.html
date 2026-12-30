@@ -175,10 +175,14 @@
       "@id": {{ canonical_url | jsonify }}
     },
     "keywords": {% if page.tags %}{{ page.tags | join: ', ' | jsonify }}{% else %}"AI, Web3, Ethereum"{% endif %},
-    "articleSection": {% if page.categories %}{{ page.categories | first | jsonify }}{% else %}"Blog"{% endif %},
+    "articleSection": {% if page.trace_id %}"Show Me the Trace"{% elsif page.categories %}{{ page.categories | first | jsonify }}{% else %}"Blog"{% endif %},
     "inLanguage": "en-US",
     "isAccessibleForFree": true,
+    {% if page.trace_id %}
+    "video": { "@id": {{ canonical_url | append: "#film" | jsonify }} }
+    {% else %}
     "license": "https://creativecommons.org/licenses/by/4.0/"
+    {% endif %}
   }
 </script>
 {% endif %}

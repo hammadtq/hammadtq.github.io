@@ -1,0 +1,58 @@
+---
+layout: default
+---
+<main id="main" class="smt">
+  <article>
+    <header class="smt-dark">
+      <div class="smt-room">
+        <div class="smt-rubric">
+          <a class="smt-name" href="/trace/">{% include trace/mark.svg %}<span>Show Me the Trace</span></a>
+          <p class="smt-label">Investigation {{ page.trace_number }} <span aria-hidden="true">/</span> {{ page.trace_length }}</p>
+        </div>
+        <h1>{{ page.title | escape }}</h1>
+        <p class="smt-deck">{{ page.trace_hook | escape }}</p>
+        <div class="smt-film fitvidsignore" id="film">
+          <iframe src="https://www.youtube-nocookie.com/embed/{{ page.trace_id }}" width="960" height="540" title="{{ page.title | escape }}" allow="encrypted-media; picture-in-picture; fullscreen" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        </div>
+        <div class="smt-rubric smt-under">
+          <p>By <a href="/about/">Hammad Tariq</a> · Film released <time datetime="{{ page.trace_date }}">{{ page.trace_display }}</time></p>
+          <nav class="smt-links" aria-label="Investigation">
+            <a href="#experiment">Try it <span aria-hidden="true">↓</span></a>
+            {% if page.trace_transcript %}<a href="#transcript">Transcript</a>{% endif %}
+            <a href="https://www.youtube.com/watch?v={{ page.trace_id }}">YouTube <span aria-hidden="true">↗</span></a>
+            <a href="{{ page.trace_code }}">GitHub <span aria-hidden="true">↗</span></a>
+          </nav>
+        </div>
+      </div>
+    </header>
+    <div class="smt-notes">
+      {{ content }}
+      {% if page.trace_transcript %}
+        {% include {{ page.trace_transcript }} %}
+      {% endif %}
+    </div>
+    <footer class="smt-colophon smt-room">
+      <p>By <a href="/about/">Hammad Tariq</a>, co-founder of <a href="https://jevlin.ai/">Jevlin</a>. I used an authorized synthetic version of my voice for this film.</p>
+      <a href="/trace/"><span aria-hidden="true">←</span> All investigations</a>
+    </footer>
+  </article>
+</main>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "VideoObject",
+  "@id": "{{ page.url | absolute_url }}#film",
+  "url": "{{ page.url | absolute_url }}",
+  "name": {{ page.trace_title | jsonify }},
+  "description": {{ page.description | jsonify }},
+  "thumbnailUrl": ["{{ page.header.og_image | absolute_url }}"],
+  "uploadDate": "{{ page.trace_date }}",
+  "duration": "{{ page.trace_duration }}",
+  "inLanguage": "en",
+  "embedUrl": "https://www.youtube-nocookie.com/embed/{{ page.trace_id }}",
+  "sameAs": "https://www.youtube.com/watch?v={{ page.trace_id }}",
+  "author": {"@type":"Person","@id":"{{ '/#me' | absolute_url }}","name":"Hammad Tariq"},
+  "isPartOf": {"@type":"CreativeWorkSeries","@id":"{{ '/trace/#series' | absolute_url }}","name":"Show Me the Trace","url":"{{ '/trace/' | absolute_url }}"}
+}
+</script>
+{% if page.trace_interaction %}<script defer src="{{ page.trace_interaction | relative_url }}"></script>{% endif %}
