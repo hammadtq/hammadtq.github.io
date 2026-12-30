@@ -83,3 +83,5 @@ In a [separate follow-up on the six races](https://github.com/hammadtq/web-agent
 Some extracts began with menus. The CLI didn't give us capture times, so I can't independently verify when those copies were saved. In November the agent could search for itself. Here it had to make do with the beginning of a page. I can't compare the two scores or tell from either run whether Claude paid any attention to the hour.
 
 What I'd like to know before using this reward for reinforcement learning is how often I'm paying the agent to turn “I couldn't verify this” into a fairly good guess.
+
+*Related experiment.* What if the agent does search, and every story it gets is old enough? In [What is ranking leakage in search?](/trace/ranking-leakage/), you can edit two later headlines and watch an earlier result change.

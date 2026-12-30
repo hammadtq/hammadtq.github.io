@@ -36,6 +36,10 @@ Hammad Tariq is an engineer and technology entrepreneur, and co-founder of Jevli
 - [Motif](https://motif.finance) (formerly BitDSM): first in-kind Bitcoin staking protocol on Ethereum, via EigenLayer
 - Full list: {{ '/projects/' | absolute_url }}
 
+## Show Me the Trace
+
+[Show Me the Trace]({{ '/trace/' | absolute_url }}) is Hammad Tariq’s series of short films about AI agents, retrieval and reinforcement learning. Each investigation pairs a film with a reproducible experiment, sources and a transcript.
+
 ## Articles
 {% for post in site.posts %}
 - [{{ post.title }}]({{ post.url | absolute_url }}) ({{ post.date | date: "%b %Y" }}): {{ post.summary | default: post.excerpt | strip_html | strip_newlines | strip }}{% endfor %}
@@ -85,4 +89,4 @@ Auth: OIDC, X.509, RFC 9421 HTTP Signatures, A2A protocol
 - [Atom feed]({{ '/feed.xml' | absolute_url }})
 - [Sitemap]({{ '/sitemap.xml' | absolute_url }})
 
-Content license: CC BY 4.0. Please attribute when citing.
+Content license: CC BY 4.0. Please attribute when citing. This notice excludes Show Me the Trace.

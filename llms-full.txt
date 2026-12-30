@@ -29,7 +29,11 @@ ARTICLE {{ forloop.index0 }}: {{ post.title }}
 Date: {{ post.date | date: "%B %-d, %Y" }}
 URL: {{ post.url | absolute_url }}
 Tags: {{ post.tags | join: ", " }}
-{% if post.summary %}Summary: {{ post.summary }}
+{% if post.trace_id %}Series: Show Me the Trace ({{ '/trace/' | absolute_url }})
+Film: https://www.youtube.com/watch?v={{ post.trace_id }}
+Experiment: {{ post.trace_code }}
+Transcript: {{ post.url | absolute_url }}#transcript
+{% endif %}{% if post.summary %}Summary: {{ post.summary }}
 {% endif %}
 {{ post.content | replace: "<h2", "## <h2" | replace: "<h3", "### <h3" | replace: "<h4", "#### <h4" | replace: "<li>", "- <li>" | replace: "<li ", "- <li " | replace: "</p>", nl | strip_html | replace: "&amp;", "&" | replace: "&lt;", "<" | replace: "&gt;", ">" | replace: "&quot;", '"' | replace: "&#39;", "'" | replace: "&rsquo;", "’" | replace: "&lsquo;", "‘" | replace: "&ldquo;", "“" | replace: "&rdquo;", "”" | replace: "&ndash;", "–" | replace: "&mdash;", "—" | replace: "&hellip;", "…" | replace: "&nbsp;", " " | strip }}
 {% endfor %}
@@ -40,4 +44,4 @@ END OF FULL CONTENT
 For the summary version, see: {{ '/llms.txt' | absolute_url }}
 For structured data, see individual pages with JSON-LD markup.
 
-Content license: CC BY 4.0. Attribution required when citing.
+Content license: CC BY 4.0. Attribution required when citing. This notice excludes Show Me the Trace.
