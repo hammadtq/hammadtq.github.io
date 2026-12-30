@@ -1,0 +1,3 @@
+{%- assign rate = include.document.words_per_minute | default: site.words_per_minute | default: 200 -%}
+{%- assign mins = include.document.content | strip_html | number_of_words | divided_by: rate -%}
+{%- if mins < 1 -%}1{%- else -%}{{ mins }}{%- endif %} min read

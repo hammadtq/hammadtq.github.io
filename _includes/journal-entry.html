@@ -1,0 +1,7 @@
+<li>
+  <a class="entry" href="{{ essay.url | relative_url }}">
+    {% include issue-date.html stamp=essay.date format="%-d %b %Y" %}
+    <span class="entry-title">{{ essay.title | escape }}</span>
+    {% if essay.read_time %}<span class="minutes">{% include minutes.html document=essay %}</span>{% endif %}
+  </a>
+</li>

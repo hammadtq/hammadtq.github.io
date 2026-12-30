@@ -22,52 +22,51 @@ var idx = lunr(function () {
   }
 });
 
-$(document).ready(function() {
-  $('input#search').on('keyup', function () {
-    var resultdiv = $('#results');
-    var query = $(this).val().toLowerCase();
-    var result =
-      idx.query(function (q) {
-        query.split(lunr.tokenizer.separator).forEach(function (term) {
-          q.term(term, { boost: 100 })
-          if(query.lastIndexOf(" ") != query.length-1){
-            q.term(term, {  usePipeline: false, wildcard: lunr.Query.wildcard.TRAILING, boost: 10 })
-          }
-          if (term != ""){
-            q.term(term, {  usePipeline: false, editDistance: 1, boost: 1 })
-          }
-        })
+$(document).ready(function () {
+  var results = document.getElementById('results');
+  var search = document.getElementById('search');
+  if (!search || !results) return;
+
+  search.addEventListener('input', function () {
+    results.replaceChildren();
+    var query = search.value.toLowerCase();
+    if (!query.trim()) return;
+
+    var matches = idx.query(function (q) {
+      query.split(lunr.tokenizer.separator).forEach(function (term) {
+        if (!term) return;
+        q.term(term, { boost: 100 });
+        if (!query.endsWith(' ')) {
+          q.term(term, { usePipeline: false, wildcard: lunr.Query.wildcard.TRAILING, boost: 10 });
+        }
+        q.term(term, { usePipeline: false, editDistance: 1, boost: 1 });
       });
-    resultdiv.empty();
-    resultdiv.prepend('<p class="results__found">'+result.length+' {{ site.data.ui-text[site.locale].results_found | default: "Result(s) found" }}</p>');
-    for (var item in result) {
-      var ref = result[item].ref;
-      if(store[ref].teaser){
-        var searchitem =
-          '<div class="list__item">'+
-            '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">'+
-              '<h2 class="archive__item-title" itemprop="headline">'+
-                '<a href="'+store[ref].url+'" rel="permalink">'+store[ref].title+'</a>'+
-              '</h2>'+
-              '<div class="archive__item-teaser">'+
-                '<img src="'+store[ref].teaser+'" alt="">'+
-              '</div>'+
-              '<p class="archive__item-excerpt" itemprop="description">'+store[ref].excerpt.split(" ").splice(0,20).join(" ")+'...</p>'+
-            '</article>'+
-          '</div>';
-      }
-      else{
-    	  var searchitem =
-          '<div class="list__item">'+
-            '<article class="archive__item" itemscope itemtype="https://schema.org/CreativeWork">'+
-              '<h2 class="archive__item-title" itemprop="headline">'+
-                '<a href="'+store[ref].url+'" rel="permalink">'+store[ref].title+'</a>'+
-              '</h2>'+
-              '<p class="archive__item-excerpt" itemprop="description">'+store[ref].excerpt.split(" ").splice(0,20).join(" ")+'...</p>'+
-            '</article>'+
-          '</div>';
-      }
-      resultdiv.append(searchitem);
-    }
+    });
+
+    var list = document.createDocumentFragment();
+    var count = document.createElement('p');
+    count.className = 'results__found';
+    count.textContent = matches.length
+      ? matches.length + (matches.length === 1 ? ' result' : ' results')
+      : 'No matches. Try a shorter phrase or a different topic.';
+    list.append(count);
+
+    matches.forEach(function (match) {
+      var entry = store[match.ref];
+      var article = document.createElement('article');
+      article.className = 'archive__item';
+      var heading = document.createElement('h2');
+      heading.className = 'archive__item-title';
+      var link = document.createElement('a');
+      link.href = entry.url;
+      link.textContent = entry.title;
+      heading.append(link);
+      var summary = document.createElement('p');
+      summary.className = 'archive__item-excerpt';
+      summary.textContent = entry.summary || entry.excerpt.trim().replace(/\s+/g, ' ').replace(/^(.{1,165})\s.+$/, '$1…');
+      article.append(heading, summary);
+      list.append(article);
+    });
+    results.append(list);
   });
 });
